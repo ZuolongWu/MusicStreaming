@@ -1,0 +1,9 @@
+<div class="audio-controls">
+  <button (click)="previousTrack()">Previous</button>
+  <button (click)="playAudio()">Play</button>
+  <button (click)="pauseAudio()">Pause</button>
+  <button (click)="stopAudio()">Stop</button>
+  <button (click)="nextTrack()">Next</button>
+  <button (click)="toggleShuffle()">Shuffle</button>
+  <input type="range" min="0" max="1" step="0.05" [(ngModel)]="volume" (input)="setVolume(volume)">
+</div>

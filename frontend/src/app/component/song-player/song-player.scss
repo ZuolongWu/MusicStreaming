@@ -1,0 +1,66 @@
+.audio-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 10px;
+  
+    button {
+      background-color: #1db954; /* Spotify Green */
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+  
+      &:hover {
+        background-color: #1ed760;
+        transform: scale(1.05);
+      }
+  
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 10px #1db954;
+      }
+    }
+  
+    input[type="range"] {
+      width: 150px;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #d3d3d3;
+      outline: none;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+  
+      &:hover {
+        opacity: 1;
+      }
+  
+      &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 25px;
+        height: 25px;
+        background: #1db954;
+        cursor: pointer;
+        border-radius: 50%;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+      }
+  
+      &::-moz-range-thumb {
+        width: 25px;
+        height: 25px;
+        background: #1db954;
+        cursor: pointer;
+        border-radius: 50%;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
