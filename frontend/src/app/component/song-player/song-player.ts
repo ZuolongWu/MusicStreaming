@@ -13,7 +13,7 @@ export class SongPlayer implements OnInit{
   volume: number;
 
   constructor(){
-    this.audioManager = new AudioManager(['assets/audio.mp3','assets/audio.mp3']);
+    this.audioManager = new AudioManager(['http://localhost:8080/Aimee%20Carty-%20Never%20Met%20at%20All%20(Official%20Video).mp3']);
     this.volume=0.1;
     this.audioManager.setVolume(this.volume)
   }
