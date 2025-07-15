@@ -1,0 +1,1 @@
+http-server ./file_storage/files/ -a localhost -p 8080
