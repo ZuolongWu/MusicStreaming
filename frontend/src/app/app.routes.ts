@@ -10,4 +10,13 @@ export const routes: Routes = [
             },
     },
 
+    {
+        path: 'upload',
+        pathMatch: 'full',
+        loadComponent: () => {
+                return import('./pages/upload/upload')
+                    .then((m) => m.Upload)
+            },
+    },
+
 ];

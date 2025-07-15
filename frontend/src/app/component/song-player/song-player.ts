@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import AudioManager from 'ryan-music-player';
 import { FormsModule } from '@angular/forms';
+import { FileService } from '../../services/file-service';
 
 @Component({
   selector: 'app-song-player',
@@ -12,10 +13,13 @@ export class SongPlayer implements OnInit{
   audioManager: AudioManager;
   volume: number;
 
-  constructor(){
-    this.audioManager = new AudioManager(['http://localhost:8080/Aimee%20Carty-%20Never%20Met%20at%20All%20(Official%20Video).mp3']);
+  constructor(private fileService: FileService){
+    this.audioManager = new AudioManager([]);
     this.volume=0.1;
     this.audioManager.setVolume(this.volume)
+  }
+  playSong(songName: string){
+    this.audioManager = new AudioManager([this.fileService.getPathForName(songName)])
   }
   ngOnInit(){
   }
