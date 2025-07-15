@@ -1,5 +1,4 @@
-import { Component, Signal, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal } from '@angular/core';
 import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/http';
 import { FileService } from '../../services/file-service';
 import { saveAs } from 'file-saver';
