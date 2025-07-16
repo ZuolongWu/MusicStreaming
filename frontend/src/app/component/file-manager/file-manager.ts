@@ -3,6 +3,7 @@ import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/htt
 import { FileService } from '../../services/file-service';
 import { saveAs } from 'file-saver';
 import { FormsModule } from '@angular/forms';
+import { DbService } from '../../services/db-service';
 
 @Component({
   selector: 'app-file-manager',
@@ -18,19 +19,21 @@ export class FileManager {
   filenames: string[] = [];
   fileStatus = {status:'', requestType:'', percent:0};
 
-  constructor(private fileService: FileService) {}
+  constructor(private fileService: FileService, private dbService: DbService) {}
 
   // define a function to upload files
-  onUploadFiles(files: FileList): void {
+  async onUploadFiles(files: FileList): Promise<void> {
     if (this.song_name() === '' || this.artist_name() === '') {
       this.error.set('Song name and artist name cannot be empty');
       return;
     }
     this.error.set('');
     
+    let id = await this.dbService.postMusic(this.artist_name(), this.song_name())
+        
     const formData = new FormData();
 
-    for (const file of files) {formData.append('files', file, file.name);}
+    for (const file of files) {formData.append('files', file, id + '.mp3');}
     
     this.fileService.upload(formData).subscribe(
       event => {

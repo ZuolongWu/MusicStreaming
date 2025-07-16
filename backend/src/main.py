@@ -10,7 +10,7 @@ db = DBManger()
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost"],
+    allow_origins=["http://localhost:4200"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -24,9 +24,6 @@ class MusicItem(BaseModel):
 class MusicItemCreate(BaseModel):
     name_of_song: str
     artist: str
-
-class IdHolder(BaseModel):
-    id: UUID
 
 @app.post("/music", response_model=MusicItem)
 async def create_music_item(item: MusicItemCreate):
@@ -43,10 +40,10 @@ async def create_music_item(item: MusicItemCreate):
     
     return new_todo
 
-@app.delete("/music")
-async def delete_music_item(item: IdHolder):
+@app.delete("/music/{item}")
+async def delete_music_item(item: UUID):
 
-    command = f'delete from music_location where id = \'{item.id}\';'
+    command = f'delete from music_location where id = \'{item}\';'
     
     db.execute_sql(command).commit()
     
@@ -62,14 +59,6 @@ async def read_music():
     ret = [MusicItem(id=item[0], name_of_song=item[1], artist=item[2]) for item in ans]
 
     return ret
-
-
-# @app.delete("/todos/{todo_id}")
-# async def delete_todo(todo_id: UUID):
-#     delete_result = await todos.delete_one({"_id": todo_id})
-#     if delete_result.deleted_count == 0:
-#         raise HTTPException(status_code=404, detail="Todo not found")
-#     return {"message": "Todo deleted successfully"}
 
 if __name__ == "__main__":
     uvicorn.run(app, host="localhost", port=8000)

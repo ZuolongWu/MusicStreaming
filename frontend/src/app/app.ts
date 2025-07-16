@@ -1,6 +1,5 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { SongPlayer } from "./component/song-player/song-player";
 import { Header } from "./headers/header/header";
 
 @Component({
