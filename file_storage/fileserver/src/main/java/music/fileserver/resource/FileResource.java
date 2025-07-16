@@ -9,6 +9,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -62,5 +63,20 @@ public class FileResource {
                 .contentType(MediaType.parseMediaType(Files.probeContentType(filePath)))
                 .headers(httpHeaders)
                 .body(resource);
+    }
+
+    @DeleteMapping("/delete/{filename}")
+    public ResponseEntity<String> deleteFile(
+            @PathVariable("filename") String filename
+    ) throws IOException {
+        Path filePath = get(DIRECTORY).toAbsolutePath().normalize().resolve(filename);
+        if (!Files.exists(filePath)){
+            throw new FileNotFoundException(filename + " was not found on the server");
+        }
+        
+        File fileToDelete = new File(DIRECTORY + "\\" + filename);
+        if (fileToDelete.delete())
+            return ResponseEntity.ok().body("{}");
+        throw new FileNotFoundException(filename + " was not found on the server");
     }
 }

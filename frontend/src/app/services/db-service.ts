@@ -34,8 +34,11 @@ export class DbService {
   }
 
   // define function to delete
-  deleteMusic(id:string){
-    this.http.delete(`${this.server}/music/${id}`)
+  async deleteMusic(id:string){
+    // console.log(`${this.server}/music/${id}`)
+    let request = this.http.delete(`${this.server}/music/${id}`)
+    let data = await firstValueFrom(request)
+    console.log(data)
   }
 
 }

@@ -24,10 +24,20 @@ export class SongPlayer implements OnInit{
       this.files = result;
     })
   }
-  
+  async deleteSong(songID:string){
+    const index = this.files.findIndex(a => a.id===songID);
+    if (index > -1) {
+      this.files.splice(index, 1);
+    }
+
+    await this.dbService.deleteMusic(songID);
+    await this.fileService.delete(songID);
+  }
   playSong(songName: string){
+    console.log(this.fileService.getPathForName(songName))
     this.audioManager = new AudioManager([this.fileService.getPathForName(songName)])
   }
+
   ngOnInit(){
   }
   playAudio() {

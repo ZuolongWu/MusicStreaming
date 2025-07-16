@@ -10,7 +10,16 @@
 
 <div>
   <br margin-top="20px">
+  <tr>
+    <th width="40%">Artist</th>
+    <th width="40%">Name</th>
+  </tr>
   @for (file of files; track file.id){
-    <p>{{file.artist}} {{file.name_of_song}}</p>
+    <tr>
+      <td>{{file.artist}}</td>
+      <td>{{file.name_of_song}}</td>
+      <td><button (click)="playSong(file.id)">Play</button></td>
+      <td><button (click)="deleteSong(file.id)">Delete</button></td>
+    </tr>
   }
 </div>
